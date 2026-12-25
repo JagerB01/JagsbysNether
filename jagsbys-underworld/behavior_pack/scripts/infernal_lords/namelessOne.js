@@ -1,4 +1,4 @@
-import {bossDamage,BOSS_DAMAGE} from './boss_damage.js';
+import {projectileScale} from './boss_damage.js';
 import {teleportDestination} from './teleport.js';
 import { EntityDamageCause } from "@minecraft/server";
 import { world,recordBossAction } from "./runtime.js";
@@ -77,7 +77,7 @@ world.beforeEvents.entityHurt.subscribe((e) => {
     const cause = e.damageSource.cause;
     if (cause !== EntityDamageCause.projectile) return;
 
-    e.damage*=bossDamage("standard",world.getDifficulty())/BOSS_DAMAGE.standard;
+    e.damage*=projectileScale("standard",world.getDifficulty());
     if (hurt.matches({ families: ["undead"] }) || hurt.matches({ families: ["monster"] })) {
         e.cancel = true;
         e.damage = 0

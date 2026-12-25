@@ -43,7 +43,7 @@
       "source": "BP/entities/new/boss/nameless_one/nameless_one_projectile.json",
       "source_sha256": "2ffd9d92d02e87ec72d0556809706c2f54b5dbeb6ea1f6faf94df05061c06401",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "e8878d3dc9d2af6fcd058c6efff98993e3332215a12afcc6c66a788ccc827220"
+      "integrated_sha256": "f1284f0060aad252130aaa39dddd4f7d630796f151ffae18e592678e45c3c38e"
     },
     "BP/entities/new/boss/nameless_one/poser_king.json": {
       "source": "BP/entities/new/boss/nameless_one/poser_king.json",
@@ -73,7 +73,7 @@
       "source": "BP/entities/new/boss/wretched_wraith/projectile.json",
       "source_sha256": "fa26e94be5f4397a76efa4fa200fedf8d688c3e06d64564e38e5d05cedab8cb2",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "eb1e72f8d169ec88278cc3bc67deed9fa6920f741d2546c8317de78e81f2b361"
+      "integrated_sha256": "ae7d721535d4b6aa670bea26c8c64d0863bd44dee804467bdf09870b0237239b"
     },
     "BP/entities/new/boss/wretched_wraith/resting_wraith.json": {
       "source": "BP/entities/new/boss/wretched_wraith/resting_wraith.json",
@@ -211,7 +211,7 @@
       "source": "BP/entities/utility/wildfire_boss_firebal.json",
       "source_sha256": "ab664dbf7be51671c508e32c460f96dd06ea8871511acb5acbca6ec501bc104e",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "e9f4205f0cd19b0c254f1753caceff1ad43c6f232bc8e47451857d631167f937"
+      "integrated_sha256": "f52e77b2ec2b2b48b3a9bfe7962e597642cd10ace48b13f23ea08d0ac751ceeb"
     },
     "BP/entities/utility/wretched_awaken.json": {
       "source": "BP/entities/utility/wretched_awaken.json",
@@ -234,19 +234,19 @@
       "source": "BP/scripts/misc/entityBehaviour/namelessOne.js",
       "source_sha256": "e648437ffcd9625fa303ea66f997171f8d5132c7a23b0cd1e0fb56b3cf96cffa",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "0c524d52c1718c7cc78f5da06d24f6af10a9e4206108d809f0999477aa50684c"
+      "integrated_sha256": "215ed499ea226367ed50ff0696cc0fa94e70d84926a76a8a88ab54178f69e70d"
     },
     "BP/scripts/infernal_lords/wretchedWraith.js": {
       "source": "BP/scripts/misc/entityBehaviour/wretchedWraith.js",
       "source_sha256": "5762316fc9959567bd3e9bf71befd10e2b9db224e444bdbd8e9b1824e7ee1abe",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "22bc502a4fd8b7aa71f5e71e5699bb036054e2437fa1c01a933e4bd9b736785f"
+      "integrated_sha256": "c894fdb3f6790c150a2b0a652733ab9af48c78428f821df01ec9d5fc708e3582"
     },
     "BP/scripts/infernal_lords/hoveringInferno.js": {
       "source": "BP/scripts/misc/entityBehaviour/hoveringInferno.js",
       "source_sha256": "cad8ec692be35e1b70aebbc85d5250edca953e17d1c6009d10ce8bd0071e5334",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "0f613809fbb1f663d199073a68a8a8bc68466b981e73478ae059f3b06fcd3d81"
+      "integrated_sha256": "7d09e588eaed51ee1d9b74e5a9541ad321aabca63927b9de9e6d73c28a3cff53"
     },
     "BP/scripts/infernal_lords/towerWraith.js": {
       "source": "BP/scripts/misc/entityBehaviour/towerWraith.js",
@@ -3072,7 +3072,7 @@
     "BP/scripts/infernal_lords/boss_damage.js": {
       "source": "Underworld stable-API combat delivery / damage adaptation",
       "source_pack": "Underworld",
-      "integrated_sha256": "1b924149a9eabb2bad589c482c2183bb6e69545720e92d63d7cc287a0e27f8b0"
+      "integrated_sha256": "c8dfdfa38e1b3b963d4b581c8b0f5c6ec6141f8fbb1204885bfa224450a3bdc6"
     },
     "BP/scripts/infernal_lords/boss_event_routes.js": {
       "source": "Underworld stable-API combat delivery / damage adaptation",

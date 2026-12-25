@@ -16,11 +16,11 @@ test('Nerezhal transformed spawn naturally progresses from ranged through windup
  f.advance(22*20);assert(f.events.filter(id=>id==='dungeons:begin_bullethell_center').length>=2);assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);f.entity.isValid=false;
 });
 test('native Nerezhal and Malzareth projectile impacts damage a fire-resistant player without scripted after-hit damage',()=>{
- for(const [name,path,base] of [['wretched_wraith','wretched_wraith/projectile',96],['nameless_one','nameless_one/nameless_one_projectile',96]]){
+ for(const [name,path,base] of [['wretched_wraith','wretched_wraith/projectile',38],['nameless_one','nameless_one/nameless_one_projectile',38]]){
   const f=bossFixture(name);const spec=JSON.parse(readFileSync(new URL(`../behavior_pack/entities/new/boss/${path}.json`,import.meta.url)))['minecraft:entity'].components['minecraft:projectile'];assert.equal(spec.on_hit.impact_damage.damage,base);assert('remove_on_hit' in spec.on_hit);
   const p=f.dimension.spawnEntity(`dungeons:${name}_projectile`,{x:0,y:66,z:0});p.getComponent('projectile').owner=f.entity;
-  f.nativeHit(p,spec.on_hit.impact_damage.damage);assert.equal(f.player.hits[0].amount,64);assert.equal(f.player.hits[0].cause,'projectile');
-  if(name==='wretched_wraith'){p.addTag('dungeons:chud_projectile');assert(Math.abs(f.nativeHit(p,base).damage-160*2/3)<1e-9);}
+  f.nativeHit(p,spec.on_hit.impact_damage.damage);assert(Math.abs(f.player.hits[0].amount-base*2/3)<1e-9);assert.equal(f.player.hits[0].cause,'projectile');
+  if(name==='wretched_wraith'){p.addTag('dungeons:chud_projectile');assert(Math.abs(f.nativeHit(p,base).damage-base*160/96*2/3)<1e-9);}
   f.entity.isValid=false;
  }
  assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);

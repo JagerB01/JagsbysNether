@@ -1,4 +1,4 @@
-import {shockwaveDamage,bossDamage,BOSS_DAMAGE} from './boss_damage.js';
+import {shockwaveDamage,projectileScale} from './boss_damage.js';
 import { EntityDamageCause, DimensionTypes } from "@minecraft/server";
 import { world } from "./runtime.js";
 import { scopedSystem } from "./runtime.js";
@@ -92,5 +92,5 @@ system.runInterval(() => {
 // behavior is retained (Fire Resistance stops burning, not impact damage).
 world.beforeEvents.entityHurt.subscribe(event=>{
  if(event.damageSource.cause!==EntityDamageCause.projectile||event.damageSource.damagingProjectile?.typeId!=='dungeons:boss_wildfire_fireball')return;
- event.damage*=bossDamage('standard',world.getDifficulty())/BOSS_DAMAGE.standard;
+ event.damage*=projectileScale('standard',world.getDifficulty());
 });

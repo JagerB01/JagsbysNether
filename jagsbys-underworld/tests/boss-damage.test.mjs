@@ -3,34 +3,45 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {world,system,intervals,flush} from './mock-server.mjs';
 import '../behavior_pack/scripts/infernal_lords/main.js';
-import {BOSS_DAMAGE,bossDamage,shockwaveDamage} from '../behavior_pack/scripts/infernal_lords/boss_damage.js';
+import {BOSS_DAMAGE,bossDamage,shockwaveDamage,projectileScale} from '../behavior_pack/scripts/infernal_lords/boss_damage.js';
 import {BOSS_EVENT_ROUTES} from '../behavior_pack/scripts/infernal_lords/boss_event_routes.js';
 import {bossFixture} from './entity-phase-fixture.mjs';
-// Expected Bedrock mitigation model, not a substitute for measuring in-engine.
-const close=(a,b)=>assert(Math.abs(a-b)<1e-9,`${a} != ${b}`);
-const expected=(raw,{armour=20,protection=16,resistance=0,fire=false,fireResistance=false}={})=>
- fire&&fireResistance?0:raw*(fire?1:1-Math.min(20,armour)*.04)*(1-Math.min(20,protection)*.04)*Math.max(0,1-resistance*.2);
-test('Hard raw values target specified heart losses with Bedrock armour and Protection together',()=>{
- for(const [kind,min,max] of [['standard',3,4],['powerful',5,6],['shockwave',6,8]]){
-  const hearts=expected(bossDamage(kind,'Hard'))/2;assert(hearts>=min&&hearts<=max);
+// Bedrock 1.18.30+ mitigation model (armour penetration softened by toughness),
+// not a substitute for measuring in-engine.
+const close=(a,b,e=1e-9)=>assert(Math.abs(a-b)<e,`${a} != ${b}`);
+const expected=(raw,{armour=20,toughness=12,protection=16,resistance=0,fire=false,fireResistance=false}={})=>
+ fire&&fireResistance?0:raw*(fire?1:1-Math.min(20,Math.max(armour/5,armour-4*raw/(toughness+8)))/25)*(1-Math.min(20,protection)*.04)*Math.max(0,1-resistance*.2);
+const bare={armour:0,toughness:0,protection:0};
+test('maxed Netherite loses the originally designed health to every attack and difficulty',()=>{
+ for(const [kind,hp] of [['standard',6.912],['powerful',11.52],['shockwave',14.976]]){
+  close(expected(bossDamage(kind,'Hard')),hp);close(expected(bossDamage(kind,'Normal')),hp*2/3);close(expected(bossDamage(kind,'Easy')),hp/2);
  }
- close(expected(96),6.912);close(expected(160),11.52);close(expected(208),14.976);
+ assert.equal(bossDamage('standard','Peaceful'),0);
+});
+test('projectile entity files launch the Hard standard input and scale to the same targets after armour',()=>{
+ for(const f of ['new/boss/wretched_wraith/projectile','new/boss/nameless_one/nameless_one_projectile','utility/wildfire_boss_firebal']){
+  const e=JSON.parse(readFileSync(new URL(`../behavior_pack/entities/${f}.json`,import.meta.url)))['minecraft:entity'];
+  const raw=e.components['minecraft:projectile'].on_hit.impact_damage.damage;
+  close(raw,bossDamage('standard','Hard'),.1);
+  close(expected(raw)*projectileScale('powerful','Hard'),11.52,.05);close(expected(raw)*projectileScale('standard','Normal'),4.608,.05);
+ }
 });
 test('armour, Protection and Resistance remain useful; unenchanted and unarmoured hits are devastating',()=>{
- close(expected(96,{protection:0}),19.2);close(expected(96,{armour:0,protection:0}),96);
- close(expected(96,{resistance:1}),5.5296);close(expected(96,{resistance:2}),4.1472);
- assert(expected(208,{protection:0})>20);
+ const raw=bossDamage('standard');
+ close(expected(raw,{protection:0}),19.2);assert(expected(raw,bare)>20);
+ close(expected(raw,{resistance:1}),5.5296);close(expected(raw,{resistance:2}),4.1472);
+ assert(expected(bossDamage('shockwave'),{protection:0})>20);
 });
-test('Fire Resistance stops burning and floor fire but does not erase physical fireball impacts',()=>{
- close(expected(96,{fireResistance:true}),6.912);close(expected(32,{fire:true}),11.52);close(expected(32,{fire:true,fireResistance:true}),0);
+test('Fire Resistance stops floor fire, whose input is unchanged because physical armour never applied',()=>{
+ const fire=bossDamage('groundFire');assert.equal(fire,32);
+ close(expected(fire,{fire:true}),11.52);close(expected(fire,{fire:true,fireResistance:true}),0);
 });
-test('difficulty scaling and the original rounded distance curve are retained without attack-rate changes',()=>{
- close(bossDamage('standard','Easy'),48);close(bossDamage('standard','Normal'),64);close(bossDamage('standard','Hard'),96);
- for(const d of [0,1,2,3,4])close(shockwaveDamage(d),BOSS_DAMAGE.shockwave*(20-Math.round(d*3))/20);
+test('the original rounded shockwave distance curve is retained in health lost',()=>{
+ for(const d of [0,1,2,3,4])close(expected(shockwaveDamage(d)),14.976*(20-Math.round(d*3))/20);
  assert(shockwaveDamage(0)>shockwaveDamage(4));
 });
 test('several accepted projectile hits can be lethal; native hurt immunity is not bypassed',()=>{
- assert(expected(96)*3>20);assert(expected(160)*2>20);
+ assert(expected(bossDamage('standard'))*3>20);assert(expected(bossDamage('powerful'))*2>20);
  const src=readFileSync(new URL('../behavior_pack/scripts/infernal_lords/boss_damage.js',import.meta.url),'utf8');assert(!/setCurrentValue|EntityDamageCause.override|damage\s*:\s*10000/.test(src));
 });
 test('empty teleport events execute through queued commands without fictitious native component notifications or duplicate delivery',()=>{
