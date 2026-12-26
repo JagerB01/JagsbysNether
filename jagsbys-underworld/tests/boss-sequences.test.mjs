@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {world,system} from './mock-server.mjs';
+import {world,system,intervals} from './mock-server.mjs';
 import {runtimeStatus} from '../behavior_pack/scripts/infernal_lords/main.js';
 import {landingAt,teleportDestination} from '../behavior_pack/scripts/infernal_lords/teleport.js';
 import {bossFixture} from './entity-phase-fixture.mjs';
@@ -95,4 +95,18 @@ test('world-load recovery reaches previously loaded bosses through the facade an
   world.afterEvents.worldLoad.emit({});assert.equal(f.props.get('dungeons:bullethell'),false);assert(f.groups.has('dungeons:ranged_attacking'));
  }finally{world.getDimension=old;f.entity.isValid=false;world.afterEvents.entityRemove.emit({removedEntityId:f.entity.id});}
  assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);
+});
+
+test('Baelgor slams a nearby survival player by script, waits out the cooldown, and ignores creative or distant players',()=>{
+ const f=bossFixture('boss_wildfire'),slams=()=>f.events.filter(id=>id==='dungeons:begin_shockwave').length;
+ assert(!f.definition.component_groups['dungeons:shockwave_ready']['minecraft:entity_sensor']);
+ const near=f.dimension.getEntities;f.dimension.getEntities=q=>(q?.maxDistance&&Math.hypot(...['x','y','z'].map(k=>f.player.location[k]-q.location[k]))>q.maxDistance)?[]:near(q);
+ const step=n=>{for(let i=0;i<n;i++){f.advance(1);for(const i of [...intervals])if(!i.cancelled&&i.callback.name==='tick')i.callback();}};
+ world.afterEvents.entityLoad.emit({entity:f.entity});f.entity.triggerEvent('minecraft:entity_spawned');
+ f.player.location={x:9,y:64,z:0};step(40);assert.equal(slams(),0);
+ f.player.location={x:2,y:64,z:0};f.player.getGameMode=()=>'Creative';step(40);assert.equal(slams(),0);
+ f.player.getGameMode=()=>'Survival';step(12);assert.equal(slams(),1);
+ step(15*20);assert.equal(slams(),1);step(8*20);assert.equal(slams(),2);
+ f.health.currentValue=0;step(30*20);assert.equal(slams(),2);
+ f.entity.isValid=false;world.afterEvents.entityRemove.emit({removedEntityId:f.entity.id});assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);
 });

@@ -86,48 +86,6 @@
           "attack_interval_min": 0.75,
           "attack_interval_max": 1.5,
           "attack_radius": 20
-        },
-        "minecraft:entity_sensor": {
-          "subsensors": [
-            {
-              "range": [
-                4,
-                4
-              ],
-              "minimum_count": 1,
-              "cooldown": 1,
-              "event_filters": {
-                "any_of": [
-                  {
-                    "all_of": [
-                      {
-                        "test": "is_family",
-                        "subject": "other",
-                        "value": "player"
-                      },
-                      {
-                        "test": "has_ability",
-                        "subject": "other",
-                        "value": "instabuild",
-                        "operator": "not"
-                      }
-                    ]
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "snowgolem"
-                  },
-                  {
-                    "test": "is_family",
-                    "subject": "other",
-                    "value": "irongolem"
-                  }
-                ]
-              },
-              "event": "dungeons:begin_shockwave"
-            }
-          ]
         }
       },
       "dungeons:shockwave_action": {

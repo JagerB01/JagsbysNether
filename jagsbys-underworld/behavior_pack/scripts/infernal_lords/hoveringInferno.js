@@ -1,6 +1,6 @@
 import {shockwaveDamage,projectileScale} from './boss_damage.js';
 import { EntityDamageCause, DimensionTypes } from "@minecraft/server";
-import { world } from "./runtime.js";
+import { world, loadedImportedActors } from "./runtime.js";
 import { scopedSystem } from "./runtime.js";
 const system = scopedSystem("wildfire");
 
@@ -56,6 +56,34 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe((e) => {
     }
 });
 
+
+// Close-range slam. The game reads the entity sensor's range as [0, 0] on this boss, so the
+// check lives here. Once every slam (shield breaks included) he waits 15 to 20 seconds.
+const SLAM_RANGE = 4;
+const slamReadyAt = new Map();
+function startSlamCooldown(entity) {
+    slamReadyAt.set(entity.id, system.currentTick + 20 + Math.round(20 * (15 + Math.random() * 5)));
+}
+function canSlamAt(target) {
+    if (!target.isValid) return false;
+    if (target.typeId === "minecraft:player") return !["Creative", "Spectator"].includes(target.getGameMode());
+    return target.matches({ families: ["snowgolem"] }) || target.matches({ families: ["irongolem"] });
+}
+world.afterEvents.dataDrivenEntityTrigger.subscribe((e) => {
+    if (e.eventId === "dungeons:begin_shockwave" && e.entity.typeId === "dungeons:boss_wildfire") startSlamCooldown(e.entity);
+});
+scopedSystem("baelgor").runInterval(() => {
+    const bosses = loadedImportedActors().filter(entity => entity.typeId === "dungeons:boss_wildfire");
+    for (const id of slamReadyAt.keys()) if (!bosses.some(boss => boss.id === id)) slamReadyAt.delete(id);
+    for (const boss of bosses) {
+        if (system.currentTick < (slamReadyAt.get(boss.id) ?? 0)) continue;
+        if (!(boss.getComponent("minecraft:health")?.currentValue > 0)) continue;
+        const near = boss.dimension.getEntities({ location: boss.location, maxDistance: SLAM_RANGE, excludeFamilies: ["ignore", "monster"] });
+        if (!near.some(canSlamAt)) continue;
+        startSlamCooldown(boss);
+        boss.triggerEvent("dungeons:begin_shockwave");
+    }
+}, 10);
 
 //minions
 function spawnBlaze(dim, loc, owner) {

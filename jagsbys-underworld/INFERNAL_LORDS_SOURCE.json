@@ -61,7 +61,7 @@
       "source": "BP/entities/new/boss/wildfire/wildfire.json",
       "source_sha256": "df46a0ee9a913876baf1d8a01cfcf0ec7de8fa9e5872ffef06138b12fd9857b7",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "0463df38e9b96535c438d5b02a01a573ba432ae9b746a1e8738e391ec42c6b85"
+      "integrated_sha256": "29d41a603e83acffde906df77ac72d299343ab887bcb8dc52ab4ddee9c56abdc"
     },
     "BP/entities/new/boss/wildfire/wildfire_resting.json": {
       "source": "BP/entities/new/boss/wildfire/wildfire_resting.json",
@@ -246,7 +246,7 @@
       "source": "BP/scripts/misc/entityBehaviour/hoveringInferno.js",
       "source_sha256": "cad8ec692be35e1b70aebbc85d5250edca953e17d1c6009d10ce8bd0071e5334",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "7d09e588eaed51ee1d9b74e5a9541ad321aabca63927b9de9e6d73c28a3cff53"
+      "integrated_sha256": "fa2f0f630d3161dd4641c30ef335fbf4931cb6d6d4fefebaaf8fc67ec3fe3334"
     },
     "BP/scripts/infernal_lords/towerWraith.js": {
       "source": "BP/scripts/misc/entityBehaviour/towerWraith.js",
@@ -2065,7 +2065,7 @@
       "source": "RP/attachables/melee/glaive/glaive.json",
       "source_sha256": "d74676fbb8901082362e2530096038adf0b8ce66d7bfa51531fe486f1448b0a2",
       "source_pack": "Alylica’s Dungeons 2.1.3",
-      "integrated_sha256": "2295ad60b8329b62c63ea8bbc24a2eed8d1b01da39a5af4478dfeda61af60ef6"
+      "integrated_sha256": "193e09ea45b15f69ca261e898b49c9a0eb9ead0532e257dd647215f2fb2d0c66"
     },
     "RP/particles/glaive_sweep_common.json": {
       "source": "RP/particles/glaive_sweep_common.json",
@@ -2362,7 +2362,7 @@
     },
     "BP/scripts/infernal_lords/runtime.js": {
       "source": "Underworld integration",
-      "integrated_sha256": "c2b5f02cc9c6915a81b8caf02548a9e3af05aa394237e33872da710a618c59fd"
+      "integrated_sha256": "5d39b6dcf79c4d128ebfa0f47d37dadf489d1239ec1349d6265299c5a7ff1c4a"
     },
     "BP/scripts/infernal_lords/helpers.js": {
       "source": "Underworld integration",
@@ -3106,9 +3106,19 @@
       "source_pack": "Alylica’s Dungeons 2.1.3",
       "source_sha256": "af7fca62f3fe8538d88dbd8c266a175d12c3f2e7fe7845cbbc45a0038567bb0a"
     },
+    "RP/models/entity/enchanted_blaze.geo.json": {
+      "source": "integration: Mojang bedrock-samples blaze",
+      "integrated_sha256": "0ce62597890e9b1790573a3e70fe10c88ba1f268b6b5b5b3d544e9dae11b42ec",
+      "adaptation": "Vanilla blaze model under its own name, so other packs cannot replace it."
+    },
+    "RP/render_controllers/enchanted_blaze.json": {
+      "source": "integration: Mojang bedrock-samples blaze",
+      "integrated_sha256": "3d8f1bbf906658a160a794e15d78b4b58d122013643b1013d31f23d127f064a3",
+      "adaptation": "Vanilla blaze render controller under its own name, so other packs cannot replace it."
+    },
     "RP/entity/enchanted/vanilla/enchanted_blaze.entity.json": {
       "source": "RP/entity/enchanted/vanilla/enchanted_blaze.entity.json",
-      "integrated_sha256": "ddac1d029c9a3a714a5538180bbd599a1f965ba86cb24e8a812c4108585d7b0b",
+      "integrated_sha256": "62ae8b051522060810d1411c02dbd32da92234f2f4515342afe6a96e724a3b1f",
       "source_pack": "Alylica’s Dungeons 2.1.3",
       "source_sha256": "c36de67c010d42fd0a1460c3130c57739c455289579b7506d2375f18b63771ba"
     },

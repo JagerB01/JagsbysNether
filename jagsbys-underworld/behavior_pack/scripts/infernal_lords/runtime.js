@@ -28,6 +28,7 @@ function active(scope){
   if(scope==='enchanted'&&enchanted(entity))return true;
   if(scope==='necromancer'&&tagged(entity,minionTags[0]))return true;
   if(scope==='wildfire'&&tagged(entity,minionTags[1]))return true;
+  if(scope==='baelgor'&&entity.typeId==='dungeons:boss_wildfire')return true;
   if(scope==='aura'&&tagged(entity,minionTags[2]))return true;
   if(scope==='actors')return true;
  }

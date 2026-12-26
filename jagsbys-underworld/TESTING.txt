@@ -1,4 +1,4 @@
-Jagsby's Underworld v1.0.10 — release and regression checklist
+Jagsby's Underworld v1.0.11 — release and regression checklist
 
 Automated validation: 534 checks (495 JavaScript tests and 39 structure tests). These cover assets, reference integrity, actual
 BP-event pipeline models, scripted state and scheduling. They do not execute a
@@ -6,7 +6,7 @@ Bedrock client, native trial encounters, pathfinding, rendering or Realm profili
 Use OPERATIONS.md for commands. Retain tests and build tools in the repository.
 
 1. Realm upgrade and idle operation
-   Import Jagsbys_Underworld_v1.0.10.mcaddon; activate its BP and RP together.
+   Import Jagsbys_Underworld_v1.0.11.mcaddon; activate its BP and RP together.
    Verify existing builds, player items, Skitterchest inventories and MineScape
    progression persist. Confirm a saved build resumes after load. Startup test-kit
    messages should be absent. lords_status should report tracing:false by default.

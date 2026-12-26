@@ -14,7 +14,7 @@
         "enchanted": "textures/misc/enchanted_entity_glint"
       },
       "geometry": {
-        "default": "geometry.blaze"
+        "default": "geometry.jagsby_enchanted_blaze"
       },
       "animations": {
         "look_at_target": "animation.common.look_at_target",
@@ -32,7 +32,7 @@
         }
       ],
       "render_controllers": [
-        "controller.render.blaze",
+        "controller.render.jagsby_enchanted_blaze",
         "controller.render.dungeons_entity_enchanted"
       ]
     }

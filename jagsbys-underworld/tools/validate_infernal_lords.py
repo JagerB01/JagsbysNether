@@ -111,7 +111,7 @@ def validate(bp, rp):
             definitions.add(doc['particle_effect']['description']['identifier'])
     # Vanilla humanoid/arrow resources intentionally resolve from Bedrock itself.
     native_prefixes = ('animation.humanoid.', 'controller.animation.humanoid.', 'animation.common.', 'animation.skeleton.', 'animation.zombie.', 'controller.animation.zombie.', 'animation.spear.', 'animation.blaze.', 'controller.animation.blaze.')
-    native = {'controller.render.default','controller.render.arrow','geometry.arrow','geometry.zombie.v1.8','geometry.zombie.baby','geometry.spear','geometry.fireball','geometry.default','controller.render.armor','controller.render.fireball','controller.render.item_default','controller.render.zombie.v2','animation.actor.billboard','geometry.blaze','controller.render.blaze'}
+    native = {'controller.render.default','controller.render.arrow','geometry.arrow','geometry.zombie.v1.8','geometry.zombie.baby','geometry.spear','geometry.fireball','geometry.default','controller.render.armor','controller.render.fireball','controller.render.item_default','controller.render.zombie.v2','animation.actor.billboard'}
     for key, doc in documents:
         values = list(strings(doc))
         for value in values:
