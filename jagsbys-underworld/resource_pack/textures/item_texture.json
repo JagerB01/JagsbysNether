@@ -159,13 +159,13 @@
       "textures": "textures/items/spawn_eggs/spawn_egg_nameless_one"
     },
     "jagsby_nether_withered_heart": {
-      "textures": "textures/items/key/nameless_one"
+      "textures": "textures/items/boss_drops/withered_heart"
     },
     "jagsby_nether_weeping_soul": {
-      "textures": "textures/items/key/wretched_wraith"
+      "textures": "textures/items/boss_drops/weeping_soul"
     },
     "jagsby_nether_ruinous_ember": {
-      "textures": "textures/items/key/hovering_inferno"
+      "textures": "textures/items/boss_drops/ruinous_ember"
     },
     "jagsby_mooring_book": {
       "textures": "textures/items/mooring_book"
