@@ -1,4 +1,4 @@
-# Jagsby's Underworld v1.0.11
+# Jagsby's Underworld v1.0.12
 
 Underworld combines Nether villages and structures, agriculture, lava fishing,
 Skitterchests, Hongos, Glowsquitos, food buffs and Infernal Lords in one `.mcaddon`
@@ -8,7 +8,7 @@ are required.
 
 ## Realm installation and upgrades
 
-Activate **Jagsby's Underworld v1.0.11 Behavior** and **Resources** together.
+Activate **Jagsby's Underworld v1.0.12 Behavior** and **Resources** together.
 Pack UUIDs, item/entity identifiers and saved world records are unchanged. Existing
 structures are not rebuilt. In-progress generation and storage records remain.
 A leftover forced giant test choice is cleared once on the first v1.0.0 load.
@@ -61,7 +61,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/build.py
 ```
 
 The builder validates assets and runs Python/Node checks before producing
-`../downloads/Jagsbys_Underworld_v1.0.11.mcaddon`. Source inspection files are under
+`../downloads/Jagsbys_Underworld_v1.0.12.mcaddon`. Source inspection files are under
 ignored `.build/`. The supplied Underworld artwork is stored at 256×256 in `pack_icon.png` and is required for release builds; the builder copies it into both packs.
 Automated tests and build tools stay in the repository, outside the playable packs.
 Original source references, credits and licenses remain bundled; see [CREDITS.txt](CREDITS.txt).
@@ -98,6 +98,10 @@ Boss damage now allows for Bedrock's current armour rules, where big hits cut th
 ## v1.0.9
 
 - Hongo and skitterchest leash distances use the current leash layout.
+
+## v1.0.12
+
+- Baelgor has 1,000 health (was 500), Nerezhal 1,200 (was 500) and Malzareth 1,300 (was 600), to match Bedrock Reimagined's Sekhmar. Their damage is unchanged.
 
 ## v1.0.11
 

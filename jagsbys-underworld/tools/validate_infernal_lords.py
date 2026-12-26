@@ -37,7 +37,7 @@ def validate(bp, rp):
     assert ids <= actors.keys()
     assert 'dungeons:ancient_terror' not in actors
     assert not any(identifier.startswith('minecraft:') for identifier in ids)
-    for identifier, hp in [('nameless_one',600),('wretched_wraith',500),('boss_wildfire',500),('tower_wraith',36),('necromancer',50)]:
+    for identifier, hp in [('nameless_one',1300),('wretched_wraith',1200),('boss_wildfire',1000),('tower_wraith',36),('necromancer',50)]:
         entity = actors['dungeons:'+identifier]
         assert entity['components']['minecraft:health'] == {'value': hp, 'max': hp}
     routes = json.loads((bp / 'scripts/infernal_lords/boss_event_routes.js').read_text().split(' = ',1)[1].rstrip(';\n'))

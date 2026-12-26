@@ -320,8 +320,8 @@
       "minecraft:jump.static": {},
       "minecraft:can_climb": {},
       "minecraft:health": {
-        "value": 500,
-        "max": 500
+        "value": 1000,
+        "max": 1000
       },
       "minecraft:spell_effects": {
         "add_effects": [

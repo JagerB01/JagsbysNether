@@ -90,6 +90,6 @@ test('another Baelgor’s Blazes cannot suppress this boss’s original two-mini
  const blazes=f.spawned.filter(e=>e.typeId==='dungeons:enchanted_blaze');assert.equal(blazes.length,2);assert(blazes.every(e=>e.getDynamicProperty('jagsby_nether:boss_owner')===f.entity.id));f.entity.isValid=false;
 });
 test('Nerezhal retains invulnerability during the special and becomes damageable after recovery',()=>{
- const f=bossFixture('wretched_wraith');f.entity.triggerEvent('dungeons:bullethell_start');f.advance(1);f.receiveHit(100,'projectile');assert.equal(f.health.currentValue,500);
- f.entity.triggerEvent('dungeons:bullethell_end');f.advance(1);f.receiveHit(100,'projectile');assert.equal(f.health.currentValue,400);f.entity.isValid=false;
+ const f=bossFixture('wretched_wraith');f.entity.triggerEvent('dungeons:bullethell_start');f.advance(1);f.receiveHit(100,'projectile');assert.equal(f.health.currentValue,1200);
+ f.entity.triggerEvent('dungeons:bullethell_end');f.advance(1);f.receiveHit(100,'projectile');assert.equal(f.health.currentValue,1100);f.entity.isValid=false;
 });

@@ -74,7 +74,7 @@ test('Baelgor shields wear through actual damage-sensor responses, all four brea
  assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);
 });
 test('Nerezhal ranged phase retains hurt-triggered teleport instead of overriding away its base damage sensor',()=>{
- const f=bossFixture('wretched_wraith');f.entity.triggerEvent('minecraft:entity_spawned');f.receiveHit(1);f.advance(1);assert(f.events.includes('dungeons:wretched_wraith_hurt'));assert(f.moves.length>0);assert.equal(f.health.currentValue,499);f.entity.isValid=false;
+ const f=bossFixture('wretched_wraith');f.entity.triggerEvent('minecraft:entity_spawned');f.receiveHit(1);f.advance(1);assert(f.events.includes('dungeons:wretched_wraith_hurt'));assert(f.moves.length>0);assert.equal(f.health.currentValue,1199);f.entity.isValid=false;
  assert.equal(runtimeStatus().failures,0,runtimeStatus().lastError);
 });
 

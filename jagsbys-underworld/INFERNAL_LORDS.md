@@ -13,9 +13,9 @@ HUD or Realms experience.
 
 | Name | Active summon ID | HP | Dormant form |
 |---|---|---:|---|
-| Malzareth, Lord of Decay | `dungeons:nameless_one` | 600 | `dungeons:nameless_one_resting` |
-| Nerezhal, Lord of Lamentation | `dungeons:wretched_wraith` | 500 | `dungeons:wretched_wraith_resting` |
-| Baelgor, Lord of Ruin | `dungeons:boss_wildfire` | 500 | `dungeons:boss_wildfire_resting` |
+| Malzareth, Lord of Decay | `dungeons:nameless_one` | 1,300 | `dungeons:nameless_one_resting` |
+| Nerezhal, Lord of Lamentation | `dungeons:wretched_wraith` | 1,200 | `dungeons:wretched_wraith_resting` |
+| Baelgor, Lord of Ruin | `dungeons:boss_wildfire` | 1,000 | `dungeons:boss_wildfire_resting` |
 | Ashen Tower Wraith | `dungeons:tower_wraith` | 36 | — |
 | Crimson Necromancer | `dungeons:necromancer` | 50 | — |
 

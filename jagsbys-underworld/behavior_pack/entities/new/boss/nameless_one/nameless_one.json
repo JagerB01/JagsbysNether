@@ -163,8 +163,8 @@
       "minecraft:jump.static": {},
       "minecraft:can_climb": {},
       "minecraft:health": {
-        "value": 600,
-        "max": 600
+        "value": 1300,
+        "max": 1300
       },
       "minecraft:scale": {
         "value": 1.2

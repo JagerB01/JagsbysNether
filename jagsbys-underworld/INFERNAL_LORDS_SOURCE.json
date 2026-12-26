@@ -37,7 +37,7 @@
       "source": "BP/entities/new/boss/nameless_one/nameless_one.json",
       "source_sha256": "8a3e5eb447653f587b5729e119e4963a73f108a3ea37ce03737a026af28cb87f",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "588354080ed829884a376c9819d8f401e534c3294436b1bde5171c2bccc6f48b"
+      "integrated_sha256": "ac1e36ab24475199032feae0df49dffdfac9ee651a732a6430c3d976b84b0be2"
     },
     "BP/entities/new/boss/nameless_one/nameless_one_projectile.json": {
       "source": "BP/entities/new/boss/nameless_one/nameless_one_projectile.json",
@@ -61,7 +61,7 @@
       "source": "BP/entities/new/boss/wildfire/wildfire.json",
       "source_sha256": "df46a0ee9a913876baf1d8a01cfcf0ec7de8fa9e5872ffef06138b12fd9857b7",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "29d41a603e83acffde906df77ac72d299343ab887bcb8dc52ab4ddee9c56abdc"
+      "integrated_sha256": "462d86f050f4988a1502f11295e3688aa7f49a6ad051a4279655e05ad0725a7a"
     },
     "BP/entities/new/boss/wildfire/wildfire_resting.json": {
       "source": "BP/entities/new/boss/wildfire/wildfire_resting.json",
@@ -85,7 +85,7 @@
       "source": "BP/entities/new/boss/wretched_wraith/wretched_wraith.json",
       "source_sha256": "bc860fede9b6b1d6c62e501490801889bd3c15634466736f02cd5c919ea5d985",
       "source_pack": "standalone v0.1.4 AUDIO FIX",
-      "integrated_sha256": "c4c937d98ebb23c114dcf205560863c882ccbc882d8f3d71bb0a4413dedb62f8"
+      "integrated_sha256": "d92bc4e093a340d99fd0eac4e4bbb614c0f25d2113041f26b34063553dad7c37"
     },
     "BP/entities/new/boss/wretched_wraith/wretched_wraith_fire.json": {
       "source": "BP/entities/new/boss/wretched_wraith/wretched_wraith_fire.json",
