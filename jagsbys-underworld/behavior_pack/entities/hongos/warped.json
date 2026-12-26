@@ -80,9 +80,9 @@
         "suffocate_time": 0
       },
       "minecraft:leashable": {
-        "soft_distance": 4,
-        "hard_distance": 6,
-        "max_distance": 10
+        "presets": [
+          { "soft_distance": 4, "hard_distance": 6, "max_distance": 10 }
+        ]
       },
       "minecraft:healable": {
         "items": [
