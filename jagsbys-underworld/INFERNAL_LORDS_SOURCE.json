@@ -2362,7 +2362,7 @@
     },
     "BP/scripts/infernal_lords/runtime.js": {
       "source": "Underworld integration",
-      "integrated_sha256": "5c13c7ac9aa6555fd632a7206818e5935c33cda09c7ec744580eed1e1ea99092"
+      "integrated_sha256": "c2b5f02cc9c6915a81b8caf02548a9e3af05aa394237e33872da710a618c59fd"
     },
     "BP/scripts/infernal_lords/helpers.js": {
       "source": "Underworld integration",
@@ -2378,10 +2378,10 @@
       "source_pack": "Alylica’s Dungeons 2.1.3",
       "integrated_sha256": "41633bda75257c65d88d4e967c737036f6b8aaf1733d7fe278a6865a0f431efe"
     },
-    "RP/materials/underworld_dungeons.material": {
+    "RP/materials/entity.material": {
       "source": "RP/materials/entity.material",
       "source_sha256": "9b46544cc9a7ff22d95ce89093e6e6a8cd7e35b483be46d964424d662551311d",
-      "adaptation": "Only used glint definition, renamed to avoid shared material names.",
+      "adaptation": "Only used glint definition, with the material itself renamed. The file must be called entity.material or the game does not load it.",
       "source_pack": "Alylica’s Dungeons 2.1.3",
       "integrated_sha256": "cea1150944ac76bb1430a5349a4067751c7db4e5135b5a081bd2aea07bd38f36"
     },

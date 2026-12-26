@@ -46,10 +46,12 @@ export function remember(entity){if(valid(entity)&&isImported(entity)){roster.se
 function forget(id){roster.delete(id);bossTrace.delete(id);stopIfIdle();}
 export function loadedImportedActors(){return [...roster.values()].filter(valid);}
 export function runtimeStatus(){return {tracing,loaded:roster.size,enchanted:[...roster.values()].filter(enchanted).length,ticking:runner!==undefined,failures,lastError,bosses:[...roster.values()].filter(e=>valid(e)&&BOSSES.has(e.typeId)).slice(0,6).map(bossSnapshot)};}
+// These wrappers sit on an empty object: the game's own objects have locked properties, and a
+// proxy around one may not answer differently ("proxy: inconsistent get").
 // Local combat queries stay native. Only unbounded roster queries use the maintained set.
 function dimensionFacade(id){
- const dim=nativeWorld.getDimension(id);
- return new Proxy(dim,{get(target,key){
+ const target=nativeWorld.getDimension(id);
+ return new Proxy({},{get(_,key){
   if(key==='getEntities')return (query={})=>query.location?target.getEntities(query):[...roster.values()].filter(entity=>valid(entity)&&entity.dimension.id===target.id&&entity.matches(query));
   const value=target[key];return typeof value==='function'?value.bind(target):value;
  }});
@@ -80,7 +82,8 @@ function signals(kind){return new Proxy({},{get(_,name){return {subscribe(callba
  list.get(name).push(callback);
  }};}});}
 const beforeSignals=signals('before'),afterSignals=signals('after');
-export const world=new Proxy(nativeWorld,{get(target,key){
+export const world=new Proxy({},{get(_,key){
+ const target=nativeWorld;
  if(key==='getDimension')return dimensionFacade;
  if(key==='getPlayers')return query=>{
   if(query)return target.getPlayers(query);
@@ -91,7 +94,8 @@ export const world=new Proxy(nativeWorld,{get(target,key){
  if(key==='afterEvents')return afterSignals;
  const value=target[key];return typeof value==='function'?value.bind(target):value;
 }});
-export function scopedSystem(scope){return new Proxy(nativeSystem,{get(target,key){
+export function scopedSystem(scope){return new Proxy({},{get(_,key){
+ const target=nativeSystem;
  if(key==='runInterval')return (callback,period=1)=>{const id=nextJob++;jobs.set(id,{callback,scope,period:Math.max(1,period),next:nativeSystem.currentTick+Math.max(1,period)});wake();return id;};
  if(key==='run')return callback=>target.run(()=>safely(callback));
  if(key==='runTimeout')return (callback,delay)=>target.runTimeout(()=>safely(callback),delay);
